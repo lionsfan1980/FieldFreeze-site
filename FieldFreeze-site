@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FieldFreeze™ – Beat the heat. Protect the crew.</title>
+  <meta name="description" content="Portable, solar + PCM cooling canopy for jobsites, farms, and field ops." />
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      background: #eef5ff;
+    }
+    header {
+      padding: 48px 20px;
+      background: #eef5ff;
+    }
+    h1 { margin: 0 0 10px; font-size: 2rem; }
+    p { margin: 0 0 20px; color: #444; }
+    .cta {
+      display: inline-block;
+      padding: 12px 24px;
+      background: #0077ff;
+      color: #fff;
+      font-weight: bold;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap: 16px;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    form {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    input[type=email] {
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      flex: 1 0 220px;
+    }
+    button {
+      padding: 12px 24px;
+      background: #0077ff;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #thanks { display: none; margin-top: 20px; color: green; font-weight: bold; }
+    #thanks.show { display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Beat the heat. Protect the crew.</h1>
+    <p>Portable, solar + PCM cooling canopy for jobsites, farms, and field ops.</p>
+    <a class="cta" href="#waitlist">Join the Waitlist</a>
+  </header>
+
+  <section class="grid">
+    <div class="card">
+      <h2>OSHA-Aligned</h2>
+      <p>Shade, hydration, and cooling zones for heat index ≥ 80°F.</p>
+    </div>
+    <div class="card">
+      <h2>Solar + PCM</h2>
+      <p>Off-grid power plus passive phase-change cooling.</p>
+    </div>
+    <div class="card">
+      <h2>Rugged Build</h2>
+      <p>Wind-rated frame and quick-deploy canopy for crews on the move.</p>
+    </div>
+  </section>
+
+  <section id="waitlist" class="waitlist">
+    <h2>Get Early Access</h2>
+    <form name="waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/#thanks">
+      <input type="hidden" name="form-name" value="waitlist" />
+      <p class="hidden">
+        <label>Don’t fill this out <input name="bot-field" /></label>
+      </p>
+      <input type="email" name="email" placeholder="Enter your email" required />
+      <button type="submit">Sign Up</button>
+    </form>
+    <div id="thanks" role="status" aria-live="polite">
+      Thanks! You're on the list. We’ll reach out soon.
+    </div>
+  </section>
+
+  <footer>
+    © <span id="y"></span> FieldFreeze™
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+    if (location.hash === "#thanks") {
+      document.getElementById("thanks").classList.add("show");
+    }
+  </script>
+</body>
+</html>
